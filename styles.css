@@ -54,3 +54,21 @@ footer span{opacity:.7}
 .stage.galaxy-active .orbit{opacity:.55}
 @keyframes galaxyPortraitBreath{0%,100%{transform:scale(1);filter:saturate(1.08) brightness(1)}50%{transform:scale(1.025);filter:saturate(1.18) brightness(1.06)}}
 @media(max-width:420px){.galaxy-toggle{top:42px;right:10px;font-size:.61rem;padding:6px 9px}}
+
+
+/* ASTERIA 1.4 — vida visual para la galaxia ofrecida */
+.galaxy-motion{display:none;position:absolute;z-index:4;left:50%;top:57%;width:min(62%,390px);height:21%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;overflow:visible}
+.avatar-window.galaxy-mode .galaxy-motion{display:block}
+.galaxy-vortex{position:absolute;inset:9% 2%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 8%,#b9a4ff22 12%,transparent 20%,#8ed5ff2b 29%,transparent 40%,#e9d7ff3b 51%,transparent 62%,#8b9dff2b 74%,transparent 86%,#d7c5ff33 94%,transparent);filter:blur(5px);animation:vortexTurn 24s linear infinite;mask-image:radial-gradient(ellipse,transparent 12%,#000 42%,transparent 76%)}
+.galaxy-motion:before,.galaxy-motion:after{content:"";position:absolute;left:7%;right:7%;top:22%;bottom:22%;border:1px solid #c7b7ff77;border-radius:50%;box-shadow:0 0 12px #9c8aff66,inset 0 0 10px #a5c8ff33;transform:rotate(-17deg);animation:galaxyOrbit 13s linear infinite}
+.galaxy-motion:after{left:16%;right:16%;top:10%;bottom:10%;border-color:#9ddaff66;transform:rotate(23deg);animation:galaxyOrbitReverse 17s linear infinite}
+.galaxy-motion i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff8df;box-shadow:0 0 9px 3px #b9a5ff;animation:starOrbit 5s ease-in-out infinite}
+.galaxy-motion i:nth-of-type(1){left:13%;top:48%;animation-delay:-.8s}.galaxy-motion i:nth-of-type(2){left:76%;top:25%;animation-delay:-2.1s}.galaxy-motion i:nth-of-type(3){left:51%;top:7%;animation-delay:-3.2s}.galaxy-motion i:nth-of-type(4){left:84%;top:68%;animation-delay:-1.4s}.galaxy-motion i:nth-of-type(5){left:29%;top:80%;animation-delay:-4s}
+.galaxy-motion b{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:#fff8d9;box-shadow:0 0 12px 5px #ffe7b0,0 0 30px 12px #9d85ff99;animation:corePulse 3.4s ease-in-out infinite}
+.stage.galaxy-active .galaxy-glow{opacity:0}
+@keyframes vortexTurn{to{rotate:360deg}}
+@keyframes galaxyOrbit{to{rotate:343deg}}
+@keyframes galaxyOrbitReverse{to{rotate:-337deg}}
+@keyframes starOrbit{0%,100%{translate:0 0;opacity:.35;scale:.7}50%{translate:7px -8px;opacity:1;scale:1.35}}
+@keyframes corePulse{0%,100%{scale:.7;opacity:.7}50%{scale:1.25;opacity:1}}
+@media(prefers-reduced-motion:reduce){.galaxy-motion *{animation:none!important}}

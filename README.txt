@@ -1,14 +1,12 @@
-ASTERIA 1.3 — Presencia Cósmica y Galaxia
+ASTERIA 1.4 — Galaxia viva
 
-Esta versión añade una segunda imagen de ASTERIA, coherente con su identidad visual, sosteniendo una galaxia espiral realista entre sus manos. El botón «Muéstrame la galaxia» activa esta presencia; el modo «Media» también muestra la pose de la galaxia. Completa y Rostro conservan la imagen oficial y sus encuadres.
+Esta versión conserva la identidad visual de ASTERIA y añade una capa de movimiento visual sobre la pose de la galaxia: brillo central pulsante, anillos orbitales y pequeñas estrellas en movimiento.
 
-La galaxia tiene respiración luminosa sutil. Esta es todavía una animación visual de interfaz: no hay todavía articulación 3D, seguimiento de manos, movimiento real de brazos ni sincronización labial con voz. La imagen muestra una pose fija, no una animación generada cuadro a cuadro.
-
-PUBLICACIÓN EN GITHUB:
-1. En el repositorio Asteria-inteligencia-personal, reemplaza en la raíz index.html, styles.css, app.js, sw.js y README.txt por los de esta carpeta.
-2. En la carpeta assets, conserva asteria-identidad.png y añade el nuevo archivo asteria-galaxia.png.
+PUBLICACIÓN EN GITHUB PAGES
+1. En la raíz del repositorio, reemplaza index.html, styles.css, app.js, sw.js, manifest.webmanifest y README.txt por los archivos de esta carpeta.
+2. En la carpeta assets (que puede aparecer traducida como «recursos»), conserva las dos imágenes actuales. No es necesario volver a subirlas.
 3. Confirma los cambios directamente en la rama principal.
-4. Espera a que GitHub Pages termine el despliegue.
-5. Abre https://cary10michelle-tech.github.io/Asteria-personal-intelligence/ y actualiza. Si aparece la versión anterior, cierra completamente la pestaña o la PWA y vuelve a abrirla.
+4. Espera el despliegue de GitHub Pages y vuelve a abrir el sitio. Si aparece la versión anterior, cierra la pestaña/PWA y vuelve a abrirla.
 
-No introduzcas información sensible en esta demostración.
+NOTA
+La galaxia sigue siendo una imagen fija con efectos CSS superpuestos; los anillos, destellos y puntos luminosos sí se animan. Esto no es todavía una galaxia 3D real ni una animación articulada de manos, brazos o rostro. La versión respeta la preferencia de movimiento reducido del dispositivo.
