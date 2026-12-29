@@ -13,3 +13,9 @@ La galaxia sigue siendo una imagen fija con efectos CSS superpuestos; los anillo
 
 
 NOVEDAD 1.5 — La pose holográfica incorpora un parpadeo visual breve y visible, aproximadamente cada 5–6 segundos mediante una superposición gráfica. Es una ilusión 2D localizada en la pose de la galaxia; no es animación facial 3D ni seguimiento real de ojos. Para probarla, selecciona Media o activa «Galaxia en mis manos» y observa la mirada durante varios segundos.
+
+
+Nota: el parpadeo se simula mediante una capa 2D sobre la imagen fija. No es animación facial 3D ni seguimiento real de párpados.
+
+
+Ajuste 1.5.3: el parpadeo se produce aproximadamente cada 10,5 segundos, con cierre y apertura breves y suaves. El intervalo es fijo en esta versión; el parpadeo humano real varía de forma irregular.
