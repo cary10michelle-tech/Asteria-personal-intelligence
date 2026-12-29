@@ -21,9 +21,11 @@
       <div class="presence-caption"><span class="live-dot"></span><span id="presenceLabel">PRESENCIA CÓSMICA · ACTIVA</span></div>
       <div class="avatar-window mode-complete" id="avatarWindow">
         <img id="avatar" src="assets/asteria-identidad.png" alt="Identidad cósmica de ASTERIA">
+        <img id="galaxyAvatar" src="assets/asteria-galaxia.png" alt="ASTERIA sosteniendo una galaxia espiral entre sus manos" hidden>
         <div class="aura"></div><div class="face-light"></div><div class="sparkle sparkle-a">✧</div><div class="sparkle sparkle-b">·</div><div class="sparkle sparkle-c">✦</div>
       </div>
       <div class="galaxy-glow" aria-hidden="true"><span></span><i></i></div>
+      <button class="galaxy-toggle" id="galaxyToggle" type="button" aria-pressed="false">✧ Muéstrame la galaxia</button>
       <div class="welcome-card"><span class="welcome-kicker">PRESENCIA ACTIVA</span><div class="welcome-title">Bienvenida.</div><p>Tu universo está a tu disposición.</p></div>
     </section>
 
@@ -35,14 +37,14 @@
         <button class="choice" data-mode="face"><span>◎</span>Rostro</button>
       </div>
       <div class="chat-compact">
-        <div class="chat-status"><span class="status-dot"></span> Presencia ambiental activa · Demo</div>
+        <div class="chat-status"><span class="status-dot"></span> Presencia cósmica interactiva · Demo</div>
         <div id="messages" class="messages"><div class="bubble asteria">Mi presencia permanece contigo. ¿Por dónde comenzamos?</div></div>
         <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Escribe o habla conmigo…" aria-label="Mensaje para Asteria"><button type="button" id="mic" class="mic" aria-label="Dictar mensaje">🎙</button><button class="send" aria-label="Enviar">➤</button></form>
       </div>
       <details class="tasks-panel"><summary>Mis tareas <span>Guardadas en este dispositivo</span></summary><form id="taskForm"><input id="taskInput" placeholder="Añadir una tarea…" aria-label="Nueva tarea"><button class="add">Añadir</button></form><ul id="taskList"></ul></details>
     </section>
   </main>
-  <footer>ASTERIA · Inteligencia que trasciende. Sabiduría que protege.<br><span>Presencia ambiental animada · Etapa 1.2</span></footer>
+  <footer>ASTERIA · Inteligencia que trasciende. Sabiduría que protege.<br><span>Presencia cósmica animada · Etapa 1.3</span></footer>
 </div>
 <script src="app.js"></script>
 </body></html>

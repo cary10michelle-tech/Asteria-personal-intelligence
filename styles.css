@@ -38,3 +38,19 @@ footer span{opacity:.7}
 @keyframes nebulaMove{from{transform:translate(-3%,0) scale(.94)}to{transform:translate(4%,-7%) scale(1.08)}}
 @keyframes particleRise{0%{translate:0 30px;opacity:0}15%{opacity:.75}80%{opacity:.5}100%{translate:12px -180px;opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* ASTERIA 1.3 — Galaxy offering presence */
+#galaxyAvatar{display:none;position:absolute;height:100%;width:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.1);animation:galaxyPortraitBreath 8s ease-in-out infinite}
+.avatar-window.galaxy-mode #avatar{display:none}
+.avatar-window.galaxy-mode #galaxyAvatar{display:block}
+.avatar-window.galaxy-mode .face-light{display:none}
+.avatar-window.galaxy-mode .sparkle-a{top:16%}
+.avatar-window.galaxy-mode .sparkle-b{top:47%}
+.avatar-window.galaxy-mode .aura{inset:12% 4% 4%}
+.galaxy-toggle{position:absolute;z-index:8;right:13px;top:11px;border:1px solid #9d8cff88;border-radius:999px;padding:7px 11px;background:#111a43d9;color:#e6eaff;font-size:.66rem;box-shadow:0 0 18px #987aff44;backdrop-filter:blur(8px)}
+.galaxy-toggle[aria-pressed="true"]{background:linear-gradient(110deg,#30266d,#173a72);border-color:#d0baff;box-shadow:0 0 22px #a78aff99}
+.stage.galaxy-active .galaxy-glow{opacity:0}
+.stage.galaxy-active .orbit{opacity:.55}
+@keyframes galaxyPortraitBreath{0%,100%{transform:scale(1);filter:saturate(1.08) brightness(1)}50%{transform:scale(1.025);filter:saturate(1.18) brightness(1.06)}}
+@media(max-width:420px){.galaxy-toggle{top:42px;right:10px;font-size:.61rem;padding:6px 9px}}
