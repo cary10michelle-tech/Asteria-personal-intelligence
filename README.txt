@@ -1,4 +1,4 @@
-ASTERIA 1.5 — Mirada viva
+ASTERIA 1.5.1 — Mirada viva (ajuste de parpadeo)
 
 Esta versión conserva la identidad visual de ASTERIA y añade una capa de movimiento visual sobre la pose de la galaxia: brillo central pulsante, anillos orbitales y pequeñas estrellas en movimiento.
 
@@ -12,4 +12,4 @@ NOTA
 La galaxia sigue siendo una imagen fija con efectos CSS superpuestos; los anillos, destellos y puntos luminosos sí se animan. Esto no es todavía una galaxia 3D real ni una animación articulada de manos, brazos o rostro. La versión respeta la preferencia de movimiento reducido del dispositivo.
 
 
-NOVEDAD 1.5 — La pose holográfica incorpora un parpadeo visual breve y sutil mediante una superposición gráfica. Es una ilusión 2D localizada en la pose de la galaxia; no es animación facial 3D ni seguimiento real de ojos. Para probarla, selecciona Media o activa «Galaxia en mis manos» y observa la mirada durante varios segundos.
+NOVEDAD 1.5 — La pose holográfica incorpora un parpadeo visual breve y visible, aproximadamente cada 5–6 segundos mediante una superposición gráfica. Es una ilusión 2D localizada en la pose de la galaxia; no es animación facial 3D ni seguimiento real de ojos. Para probarla, selecciona Media o activa «Galaxia en mis manos» y observa la mirada durante varios segundos.
