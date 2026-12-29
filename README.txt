@@ -1,20 +1,14 @@
-ASTERIA 1.1 — Prototipo PWA de interfaz inmersiva
+ASTERIA 1.2 — Presencia Cósmica Animada
 
-Esta versión reorganiza la pantalla para dar protagonismo visual a ASTERIA, con controles compactos, chat reducido y efectos ambientales CSS. Los modos Completa, Media y Rostro cambian el encuadre de la imagen disponible; todavía no son tres modelos/poses distintos ni un avatar 3D.
+Esta actualización añade animación ambiental CSS: respiración luminosa, halo orbital, nebulosas en movimiento, partículas estelares y una galaxia decorativa pulsante. También compacta ligeramente los controles.
 
-Incluye:
-- Interfaz móvil inmersiva.
-- Imagen oficial de identidad.
-- Tres encuadres visuales para la presencia.
-- Efectos ambientales suaves y una esfera/halo cósmico decorativo.
-- Chat de demostración (no conectado a un motor de IA).
-- Respuesta de demostración a «gracias»: «Tu universo está a tu disposición».
-- Lista de tareas local.
-- Dictado en primer plano si el navegador lo soporta.
+IMPORTANTE: esta versión sigue siendo un prototipo visual. La imagen principal no es todavía un avatar 3D; los labios no están sincronizados con voz, y los brazos/manos no tienen animación articulada. El chat continúa siendo una demostración sin motor de IA ni voz de respuesta.
 
-IMPORTANTE: no incluye todavía voz de respuesta, sincronización real de labios, seguimiento de mirada, animación corporal ni activación permanente por palabra clave. Esos elementos requieren integrar posteriormente un avatar animado y un motor de voz/IA.
+PUBLICACIÓN EN GITHUB:
+1. En el repositorio Asteria-inteligencia-personal, reemplaza en la raíz index.html, styles.css, app.js, sw.js, manifest.webmanifest y README.txt por los de esta carpeta.
+2. En assets, conserva la carpeta y reemplaza asteria-identidad.png por el archivo de esta actualización.
+3. Confirma los cambios directamente en la rama principal.
+4. Espera a que GitHub Pages termine el despliegue.
+5. Abre https://cary10michelle-tech.github.io/Asteria-personal-intelligence/ y actualiza. Si aparece la versión anterior, cierra completamente la pestaña o la PWA y vuelve a abrirla.
 
-PUBLICACIÓN:
-Sube los archivos de esta carpeta al repositorio de GitHub, reemplazando los archivos anteriores en la raíz. Conserva la carpeta assets y reemplaza dentro de ella asteria-identidad.png si se actualiza. GitHub Pages debe publicar desde la rama principal y la carpeta raíz (/).
-
-Luego abre el sitio publicado en Chrome Android y actualiza la página. Si está instalada como aplicación, ciérrala completamente y vuelve a abrirla para cargar la nueva versión.
+No introduzcas información sensible en esta demostración.
