@@ -2,40 +2,45 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d25"><meta name="description" content="Asteria — Personal Intelligence System">
+<meta name="theme-color" content="#070b20"><meta name="description" content="ASTERIA — Personal Intelligence System">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 <title>ASTERIA · Personal Intelligence System</title>
 </head>
 <body>
-<div class="shell">
-<header><div class="brand">ASTERIA</div><div class="sub">PERSONAL INTELLIGENCE SYSTEM</div><div class="motto">Inteligencia que trasciende. Sabiduría que protege.</div></header>
-<main>
-<section class="hero">
-  <img id="avatar" src="assets/asteria-identidad.png" alt="Identidad visual de Asteria">
-  <div class="welcome"><span class="eyebrow">PRESENCIA ACTIVA</span><h1>Bienvenida.</h1><p>Tu universo está a tu disposición.</p><small id="presenceLabel">Presencia soberana · completa</small></div>
-</section>
-<section class="presence panel">
- <div class="sectionhead"><h2>Mi presencia</h2><span>Elige cómo verme</span></div>
- <div class="choices">
-  <button class="choice active" data-mode="complete"><span>✧</span>Completa</button>
-  <button class="choice" data-mode="half"><span>◉</span>Media</button>
-  <button class="choice" data-mode="face"><span>◎</span>Rostro</button>
- </div>
- <p class="hint">Puedes cambiarla tocando una opción o diciéndome: «Asteria, muéstrate de medio cuerpo».</p>
-</section>
-<section class="panel chat">
- <div class="sectionhead"><h2>Conversación</h2><span class="status"><i></i> Interfaz de prueba</span></div>
- <div id="messages" class="messages"><div class="bubble asteria">Estoy preparada para explorar, descubrir, analizar y poner el conocimiento a tu alcance. ¿Por dónde comenzamos?</div></div>
- <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Escribe a Asteria…" aria-label="Mensaje"><button class="send" aria-label="Enviar">➤</button><button type="button" id="mic" class="mic" aria-label="Dictar mensaje">🎙</button></form>
- <p class="hint">Esta primera versión prueba la interfaz. La inteligencia conversacional real y la voz de respuesta se conectarán en la siguiente etapa.</p>
-</section>
-<section class="panel tasks">
- <div class="sectionhead"><h2>Mis tareas</h2><span>Guardadas en este dispositivo</span></div>
- <form id="taskForm"><input id="taskInput" placeholder="Añadir una tarea…" aria-label="Nueva tarea"><button class="add">Añadir</button></form>
- <ul id="taskList"></ul>
-</section>
-</main>
-<footer>ASTERIA · Tu espacio personal · Los datos de esta demo se guardan localmente en este dispositivo.</footer>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">✧</div><div><div class="brand">ASTERIA</div><div class="sub">PERSONAL INTELLIGENCE SYSTEM</div></div></div>
+    <div class="top-actions"><button class="icon-button" aria-label="Ajustes" title="Ajustes">⚙</button><button class="icon-button" aria-label="Historial" title="Historial">◷</button></div>
+  </header>
+  <main>
+    <section class="stage" aria-label="Presencia de Asteria">
+      <div class="stage-stars"></div>
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="presence-caption"><span class="live-dot"></span><span id="presenceLabel">PRESENCIA SOBERANA · COMPLETA</span></div>
+      <div class="avatar-window mode-complete" id="avatarWindow">
+        <img id="avatar" src="assets/asteria-identidad.png" alt="Identidad cósmica de ASTERIA">
+        <div class="aura"></div><div class="sparkle sparkle-a">✧</div><div class="sparkle sparkle-b">·</div>
+      </div>
+      <div class="galaxy-glow" aria-hidden="true"><span></span></div>
+      <div class="welcome-card"><span class="welcome-kicker">PRESENCIA ACTIVA</span><div class="welcome-title">Bienvenida.</div><p>Tu universo está a tu disposición.</p></div>
+    </section>
+
+    <section class="control-dock" aria-label="Controles de Asteria">
+      <div class="dock-heading"><span>Mi presencia</span><small>Elige cómo verme</small></div>
+      <div class="choices">
+        <button class="choice active" data-mode="complete"><span>✧</span>Completa</button>
+        <button class="choice" data-mode="half"><span>◉</span>Media</button>
+        <button class="choice" data-mode="face"><span>◎</span>Rostro</button>
+      </div>
+      <div class="chat-compact">
+        <div class="chat-status"><span class="status-dot"></span> Interfaz de prueba</div>
+        <div id="messages" class="messages"><div class="bubble asteria">Estoy aquí. ¿Por dónde comenzamos?</div></div>
+        <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Escribe o habla conmigo…" aria-label="Mensaje para Asteria"><button type="button" id="mic" class="mic" aria-label="Dictar mensaje">🎙</button><button class="send" aria-label="Enviar">➤</button></form>
+      </div>
+      <details class="tasks-panel"><summary>Mis tareas <span>Guardadas en este dispositivo</span></summary><form id="taskForm"><input id="taskInput" placeholder="Añadir una tarea…" aria-label="Nueva tarea"><button class="add">Añadir</button></form><ul id="taskList"></ul></details>
+    </section>
+  </main>
+  <footer>ASTERIA · Inteligencia que trasciende. Sabiduría que protege.</footer>
 </div>
 <script src="app.js"></script>
 </body></html>

@@ -1,9 +1,20 @@
-ASTERIA 1.0 — prototipo PWA
+ASTERIA 1.1 — Prototipo PWA de interfaz inmersiva
 
-Incluye: interfaz móvil, selector de presencia, lista de tareas local y dictado en primer plano si el navegador lo soporta.
+Esta versión reorganiza la pantalla para dar protagonismo visual a ASTERIA, con controles compactos, chat reducido y efectos ambientales CSS. Los modos Completa, Media y Rostro cambian el encuadre de la imagen disponible; todavía no son tres modelos/poses distintos ni un avatar 3D.
 
-IMPORTANTE: esta versión NO contiene un motor de IA conectado ni activación permanente por palabra clave. El chat es una maqueta funcional para probar el diseño. Los datos de tareas se guardan en el almacenamiento local del navegador.
+Incluye:
+- Interfaz móvil inmersiva.
+- Imagen oficial de identidad.
+- Tres encuadres visuales para la presencia.
+- Efectos ambientales suaves y una esfera/halo cósmico decorativo.
+- Chat de demostración (no conectado a un motor de IA).
+- Respuesta de demostración a «gracias»: «Tu universo está a tu disposición».
+- Lista de tareas local.
+- Dictado en primer plano si el navegador lo soporta.
 
-Para instalar como PWA: publica esta carpeta en un hosting HTTPS compatible (por ejemplo GitHub Pages) y abre la URL en Chrome Android. Menú ⋮ > Instalar aplicación o Añadir a pantalla de inicio.
+IMPORTANTE: no incluye todavía voz de respuesta, sincronización real de labios, seguimiento de mirada, animación corporal ni activación permanente por palabra clave. Esos elementos requieren integrar posteriormente un avatar animado y un motor de voz/IA.
 
-No introduzcas datos sensibles en esta demo.
+PUBLICACIÓN:
+Sube los archivos de esta carpeta al repositorio de GitHub, reemplazando los archivos anteriores en la raíz. Conserva la carpeta assets y reemplaza dentro de ella asteria-identidad.png si se actualiza. GitHub Pages debe publicar desde la rama principal y la carpeta raíz (/).
+
+Luego abre el sitio publicado en Chrome Android y actualiza la página. Si está instalada como aplicación, ciérrala completamente y vuelve a abrirla para cargar la nueva versión.
