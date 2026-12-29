@@ -1,0 +1,10 @@
+{
+  "name": "ASTERIA · Personal Intelligence System",
+  "short_name": "ASTERIA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d25",
+  "theme_color": "#080d25",
+  "description": "Inteligencia que trasciende. Sabiduría que protege.",
+  "icons": []
+}
