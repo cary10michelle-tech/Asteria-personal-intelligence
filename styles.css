@@ -73,3 +73,7 @@ footer span{opacity:.7}
 @keyframes corePulse{0%,100%{scale:.7;opacity:.7}50%{scale:1.25;opacity:1}}
 @media(prefers-reduced-motion:reduce){.galaxy-motion *{animation:none!important}}
 
+
+
+/* ASTERIA 1.5.5 — mirada estable: sin parpadeo artificial */
+#avatar, #galaxyAvatar { animation: presenceFloat 8s ease-in-out infinite !important; }
