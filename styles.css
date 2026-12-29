@@ -77,3 +77,22 @@ footer span{opacity:.7}
 
 /* ASTERIA 1.5.5 — mirada estable: sin parpadeo artificial */
 #avatar, #galaxyAvatar { animation: presenceFloat 8s ease-in-out infinite !important; }
+
+
+/* ASTERIA 1.6 — presencia ambiental integrada, sin parpadeo */
+/* Movimiento ambiental muy sutil del retrato completo; no simula articulación facial. */
+.avatar-window img {
+  animation: portraitPresence 10s ease-in-out infinite, cosmicBreath 7s ease-in-out infinite !important;
+  transform-origin: 50% 48%;
+}
+.avatar-window.mode-half img { transform: scale(1.28); object-position: center 23%; }
+.avatar-window.mode-face img { transform: scale(1.82); object-position: center 20%; }
+@keyframes portraitPresence {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -2px; rotate: -0.12deg; }
+  55% { translate: 0 -4px; rotate: 0.12deg; }
+  78% { translate: 0 -1px; rotate: 0deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-window img { animation: none !important; }
+}
