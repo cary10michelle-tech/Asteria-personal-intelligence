@@ -1,15 +1,4 @@
 const $=s=>document.querySelector(s);
-// Retira únicamente el glifo ✧ superpuesto dentro de la figura; no altera imágenes ni otros efectos.
-function removeFloatingStar(){
-  const stageAvatar=document.querySelector("#avatarWindow");
-  if(!stageAvatar) return;
-  stageAvatar.querySelectorAll("*").forEach(el=>{
-    if(el.children.length===0 && el.textContent.trim()==="✧") el.remove();
-  });
-  stageAvatar.querySelectorAll(".sparkle,.sparkle-a,.sparkle-b,.sparkle-c").forEach(el=>el.remove());
-}
-removeFloatingStar();
-
 const messages=$("#messages");
 function reply(t){const b=document.createElement("div");b.className="bubble asteria";b.textContent=t;messages.append(b);messages.scrollTop=messages.scrollHeight}
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#chatInput").value.trim();if(!v)return;const b=document.createElement("div");b.className="bubble user";b.textContent=v;messages.append(b);$("#chatInput").value="";const lower=v.toLocaleLowerCase("es");if(/gracias|muchas gracias/.test(lower)){reply("Tu universo está a tu disposición.");}else{reply("Te escucho. Esta interfaz todavía es una maqueta: el motor de inteligencia y la voz se conectarán en una siguiente etapa.");}});
