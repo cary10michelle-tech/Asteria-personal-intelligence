@@ -39,10 +39,22 @@ function processUserMessage(v){
 }
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();processUserMessage($("#chatInput").value);});
 const modes={complete:"PRESENCIA SOBERANA · COMPLETA",half:"PRESENCIA HOLOGRÁFICA · MEDIA",face:"PRESENCIA ASTRAL · ROSTRO"};
-document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));btn.classList.add("active");$("#presenceLabel").textContent=modes[btn.dataset.mode];const win=$("#avatarWindow");win.classList.remove("mode-complete","mode-half","mode-face");win.classList.add("mode-"+btn.dataset.mode);
-  if(btn.dataset.mode==="half"){win.classList.add("galaxy-mode");$("#galaxyToggle").setAttribute("aria-pressed","true");$("#galaxyToggle").textContent="✧ Galaxia en mis manos";}
-  else{win.classList.remove("galaxy-mode");$("#galaxyToggle").setAttribute("aria-pressed","false");$("#galaxyToggle").textContent="✧ Muéstrame la galaxia";}
-  $("#stageStatus")?.remove();}));
+document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  const mode=btn.dataset.mode;
+  $("#presenceLabel").textContent=modes[mode];
+  const win=$("#avatarWindow");
+  win.classList.remove("mode-complete","mode-half","mode-face");
+  win.classList.add("mode-"+mode);
+  $("#avatar").hidden = mode!=="complete";
+  $("#galaxyAvatar").hidden = mode!=="half";
+  $("#faceAvatar").hidden = mode!=="face";
+  win.classList.toggle("galaxy-mode",mode==="half");
+  $("#galaxyToggle").setAttribute("aria-pressed",String(mode==="half"));
+  $("#galaxyToggle").textContent=mode==="half"?"✧ Galaxia en mis manos":"✧ Muéstrame la galaxia";
+  $("#stageStatus")?.remove();
+}));
 let tasks=JSON.parse(localStorage.getItem("asteria-tasks")||"[]");
 function render(){const ul=$("#taskList");ul.innerHTML="";tasks.forEach((t,i)=>{const li=document.createElement("li");if(t.done)li.classList.add("done");const c=document.createElement("input");c.type="checkbox";c.checked=t.done;c.style.flex="0 0 auto";c.addEventListener("change",()=>{tasks[i].done=c.checked;save()});const s=document.createElement("span");s.textContent=t.text;const d=document.createElement("button");d.textContent="×";d.setAttribute("aria-label","Eliminar tarea");d.addEventListener("click",()=>{tasks.splice(i,1);save()});li.append(c,s,d);ul.append(li)});}
 function save(){localStorage.setItem("asteria-tasks",JSON.stringify(tasks));render()}

@@ -467,3 +467,119 @@ body.keyboard-open #chatForm { position:sticky; bottom:0; }
 @media (prefers-reduced-motion:reduce) {
   .avatar-window img { animation:none !important; }
 }
+
+
+/* ASTERIA 2.5 — composición estable basada en la maqueta aprobada */
+:root { --asteria-header:58px; }
+html,body {
+  width:100%; height:100%; min-height:0; margin:0;
+  overflow:hidden; overscroll-behavior:none;
+}
+body { min-height:0; }
+.app-shell {
+  width:min(100%,760px);
+  height:var(--asteria-vh,100dvh);
+  max-height:var(--asteria-vh,100dvh);
+  min-height:0;
+  margin:0 auto;
+  padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.topbar { flex:0 0 var(--asteria-header); height:var(--asteria-header); }
+.app-shell main {
+  flex:1 1 auto; min-height:0; height:auto; overflow:hidden;
+  display:flex; flex-direction:column; gap:7px;
+}
+.stage {
+  flex:1 1 0; min-height:0; height:auto; max-height:none;
+  width:100%; position:relative; overflow:hidden; isolation:isolate;
+  background-color:#080e2b;
+  background-image:
+    linear-gradient(180deg,rgba(4,8,28,.24),rgba(4,8,28,.38)),
+    url("assets/asteria-completa.png");
+  background-size:cover;
+  background-position:center 35%;
+}
+.stage::after {
+  content:""; position:absolute; z-index:1; inset:0;
+  background:radial-gradient(ellipse at center,transparent 35%,rgba(4,8,28,.2) 100%);
+  pointer-events:none;
+}
+.avatar-window {
+  position:absolute; inset:0; z-index:2; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.avatar-window #avatar,
+.avatar-window #galaxyAvatar,
+.avatar-window #faceAvatar {
+  position:absolute; inset:0;
+  width:100% !important; height:100% !important;
+  max-width:100%; max-height:100%;
+  object-fit:contain !important;
+  object-position:center center !important;
+  transform:none !important;
+  filter:drop-shadow(0 5px 18px rgba(0,0,0,.28));
+}
+.avatar-window.mode-half #avatar,
+.avatar-window.mode-face #avatar { display:none; }
+.avatar-window.mode-half #galaxyAvatar,
+.avatar-window.mode-face #faceAvatar { display:block; }
+.avatar-window #galaxyAvatar[hidden],
+.avatar-window #faceAvatar[hidden] { display:none !important; }
+.presence-caption { z-index:6; top:12px; left:13px; }
+.galaxy-toggle { z-index:7; }
+.welcome-card { display:none !important; }
+.galaxy-glow { z-index:4; bottom:12%; }
+.orbit,.orbit-two,.aura,.face-light { pointer-events:none; }
+.control-dock {
+  flex:0 0 auto; width:100%; min-height:0; max-height:44%;
+  overflow-y:auto; overscroll-behavior:contain;
+  margin:0; padding:9px 11px max(8px,env(safe-area-inset-bottom));
+  border-radius:16px; -webkit-overflow-scrolling:touch;
+}
+.dock-heading { margin-bottom:6px; }
+.choices { gap:6px; }
+.choice { min-height:38px; padding:6px 3px; }
+.chat-compact { margin-top:7px; }
+.chat-status { margin-bottom:4px; }
+.messages {
+  max-height:clamp(46px,10svh,88px);
+  overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#chatForm {
+  position:sticky; bottom:0; z-index:8;
+  margin-top:6px; padding:4px 0 2px;
+  background:linear-gradient(180deg,rgba(8,15,43,.9),#080f2b 40%);
+}
+#chatInput { min-height:44px; font-size:16px; }
+#chatForm .mic,#chatForm .send { min-width:42px; min-height:44px; }
+.tasks-panel { margin-top:7px; padding-top:6px; }
+footer { flex:0 0 auto; padding:4px 2px 2px; font-size:.56rem; }
+body.keyboard-open .app-shell main { min-height:0; }
+body.keyboard-open .stage {
+  flex:1 1 0; min-height:0; height:auto; max-height:none;
+}
+body.keyboard-open .control-dock {
+  flex:0 0 44%; min-height:0; max-height:44%;
+  overflow-y:auto;
+}
+body.keyboard-open .messages { max-height:clamp(34px,7svh,58px); }
+body.keyboard-open .dock-heading { margin-bottom:4px; }
+body.keyboard-open .chat-status { margin-bottom:2px; }
+body.keyboard-open .tasks-panel { display:none; }
+@media (max-height:650px) {
+  :root { --asteria-header:48px; }
+  .control-dock { max-height:48%; padding:7px 9px; }
+  body.keyboard-open .control-dock { flex-basis:48%; max-height:48%; }
+  .choice { min-height:34px; font-size:.68rem; }
+  footer { display:none; }
+}
+@media (min-width:600px) {
+  .stage { flex:1 1 0; }
+  .control-dock { max-height:42%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .avatar-window img,.stage-stars,.nebula-drift,.particle-field i,
+  .orbit,.orbit-two,.aura,.galaxy-glow { animation:none !important; }
+}

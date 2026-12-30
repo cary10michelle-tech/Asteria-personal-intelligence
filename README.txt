@@ -19,3 +19,13 @@ Actualización:
 2. Sustituye también el contenido de la carpeta assets por el contenido de assets de este paquete.
 3. Confirma los cambios en GitHub.
 4. Abre la página publicada y recarga completamente. Si ves la versión anterior, cierra la pestaña y vuelve a abrirla para que se actualice el service worker.
+
+
+ASTERIA 2.5.0 — INTERFAZ REESTRUCTURADA
+- Composición de dos zonas: presencia visual arriba y conversación/controles abajo.
+- La imagen completa se muestra con object-fit: contain sobre un fondo cósmico ampliado, para que no se corte la cabeza ni el vestido.
+- Los modos Completa, Media y Rostro cambian la imagen visible de forma explícita.
+- La conversación mantiene desplazamiento independiente.
+- Al abrir el teclado, se reorganiza el panel de conversación y se mantiene la zona visual.
+
+Instalación: reemplazar todos los archivos de raíz y el contenido completo de assets. Confirmar cambios en GitHub Pages. Cerrar la pestaña anterior y volver a abrir la URL publicada para actualizar la caché.
