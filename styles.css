@@ -114,3 +114,22 @@ footer span{opacity:.7}
 .avatar-window.mode-half #galaxyAvatar { display:block !important; }
 .avatar-window.mode-half #faceAvatar { display:none !important; }
 @media (max-width:420px) { .stage { height: min(76vh, 760px); min-height: 520px; } }
+
+/* ASTERIA 1.8 — encuadres finales: cuerpo entero sin bandas y rostro más definido */
+.avatar-window.mode-complete #avatar {
+  width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:center center !important;
+  transform:none !important;
+}
+/* Mantiene la proporción vertical de la ilustración completa para no cortar la figura. */
+.stage:has(.avatar-window.mode-complete) {
+  height:min(202vw, 760px) !important; min-height:0 !important;
+}
+.avatar-window.mode-face #faceAvatar {
+  width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:center 34% !important;
+  transform:none !important; filter:contrast(1.07) saturate(1.08) sharpen(0.15);
+}
+@media (min-width:600px) {
+ .stage:has(.avatar-window.mode-complete) { height:690px !important; }
+}
