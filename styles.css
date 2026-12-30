@@ -133,3 +133,7 @@ footer span{opacity:.7}
 @media (min-width:600px) {
  .stage:has(.avatar-window.mode-complete) { height:690px !important; }
 }
+
+
+/* ASTERIA 1.9 — retirar el destello flotante central */
+.sparkle-a { display: none !important; }
