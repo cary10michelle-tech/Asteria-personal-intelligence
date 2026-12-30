@@ -216,3 +216,58 @@ footer span{opacity:.7}
 /* ASTERIA 2.2 — estado de escucha vocal */
 #mic.listening{border-color:#c4b5fd;background:linear-gradient(135deg,#463a88,#20265d);box-shadow:0 0 0 3px #9e8cff33,0 0 18px #9e8cff66;color:#fff;animation:micListen 1.8s ease-in-out infinite;}
 @keyframes micListen{0%,100%{box-shadow:0 0 0 2px #9e8cff22,0 0 12px #9e8cff44}50%{box-shadow:0 0 0 5px #9e8cff33,0 0 22px #9e8cff77}}
+
+/* ASTERIA 2.3 — presencia permanente y conversación independiente */
+html, body { width:100%; overflow-x:hidden; }
+body { min-height:100svh; }
+.app-shell { min-height:100svh; display:flex; flex-direction:column; }
+.app-shell main { display:flex; flex-direction:column; min-height:0; }
+.stage {
+  position:sticky;
+  top:0;
+  z-index:8;
+  flex:0 0 auto;
+  height:min(68svh, 760px);
+  min-height:min(440px, 68svh);
+  isolation:isolate;
+  background-color:#080e2b;
+}
+.avatar-window { inset:0; }
+.avatar-window #avatar,
+.avatar-window #galaxyAvatar,
+.avatar-window #faceAvatar { object-fit:contain !important; object-position:center center !important; }
+.control-dock {
+  position:relative;
+  z-index:9;
+  min-height:0;
+  margin-top:8px;
+  max-height:calc(32svh - 8px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+  background:linear-gradient(150deg,rgba(17,27,64,.97),rgba(8,15,43,.98));
+}
+.chat-compact { min-height:0; }
+.messages {
+  max-height:clamp(64px, 10svh, 112px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+#chatForm { position:sticky; bottom:0; z-index:2; padding:4px 0 2px; background:linear-gradient(180deg,rgba(8,15,43,.88),rgba(8,15,43,1)); }
+#chatInput { font-size:16px; }
+.tasks-panel { padding-bottom:5px; }
+@media (max-width:420px) {
+  .stage { height:min(66svh, 700px); min-height:min(420px,66svh); }
+  .control-dock { max-height:calc(34svh - 8px); padding:10px; }
+  .welcome-card { padding:10px 12px; }
+  .welcome-title { font-size:1.55rem; }
+  .welcome-card p { font-size:.9rem; }
+}
+@media (min-width:600px) {
+  .stage { height:min(72svh,760px); }
+  .control-dock { max-height:32svh; }
+}
