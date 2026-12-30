@@ -137,3 +137,17 @@ footer span{opacity:.7}
 
 /* ASTERIA 1.9 — retirar el destello flotante central */
 .sparkle-a { display: none !important; }
+
+
+/* ASTERIA 1.9.1 — retirar los símbolos decorativos superpuestos a la figura */
+.avatar-window .sparkle,
+.avatar-window .sparkle-a,
+.avatar-window .sparkle-b,
+.avatar-window .sparkle-c { display:none !important; }
+
+
+/* ASTERIA 1.9.2 — quitar solo la estrella flotante superpuesta a la figura */
+#avatarWindow .sparkle,
+#avatarWindow .sparkle-a,
+#avatarWindow .sparkle-b,
+#avatarWindow .sparkle-c { display:none !important; }
