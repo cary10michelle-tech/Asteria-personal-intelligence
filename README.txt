@@ -29,3 +29,5 @@ ASTERIA 2.5.0 — INTERFAZ REESTRUCTURADA
 - Al abrir el teclado, se reorganiza el panel de conversación y se mantiene la zona visual.
 
 Instalación: reemplazar todos los archivos de raíz y el contenido completo de assets. Confirmar cambios en GitHub Pages. Cerrar la pestaña anterior y volver a abrir la URL publicada para actualizar la caché.
+
+ASTERIA 2.5.1 — Corrección del encuadre Completa: se fuerza object-fit:contain con selector de mayor especificidad para que la imagen vertical no se recorte. Reemplazar raíz y assets completos.

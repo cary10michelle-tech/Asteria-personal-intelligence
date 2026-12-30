@@ -583,3 +583,28 @@ body.keyboard-open .tasks-panel { display:none; }
   .avatar-window img,.stage-stars,.nebula-drift,.particle-field i,
   .orbit,.orbit-two,.aura,.galaxy-glow { animation:none !important; }
 }
+
+
+/* ASTERIA 2.5.1 — corrección específica del encuadre COMPLETA */
+.avatar-window.mode-complete #avatar {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  transform:none !important;
+  translate:none !important;
+}
+/* La imagen completa es vertical; se centra sin ampliarla para llenar el ancho.
+   El fondo cósmico llena los laterales, no la imagen de ASTERIA. */
+.stage:has(.avatar-window.mode-complete) {
+  background-image:
+    linear-gradient(180deg,rgba(4,8,28,.16),rgba(4,8,28,.3)),
+    url("assets/asteria-identidad.png") !important;
+  background-size:cover !important;
+  background-position:center center !important;
+}
+.avatar-window.mode-complete #galaxyAvatar,
+.avatar-window.mode-complete #faceAvatar { display:none !important; }
