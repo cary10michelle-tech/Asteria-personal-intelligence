@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b20"><meta name="description" content="ASTERIA — Personal Intelligence System">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=2.0.0">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=2.1.0">
 <title>ASTERIA · Personal Intelligence System</title>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
     <div class="brand-lockup"><div class="brand-mark">✧</div><div><div class="brand">ASTERIA</div><div class="sub">PERSONAL INTELLIGENCE SYSTEM</div></div></div>
-    <div class="top-actions"><button class="icon-button" aria-label="Ajustes" title="Ajustes">⚙</button><button class="icon-button" aria-label="Historial" title="Historial">◷</button></div>
+    <div class="top-actions"><button class="icon-button" id="settingsButton" aria-label="Ajustes" title="Ajustes" type="button">⚙</button><button class="icon-button" id="historyButton" aria-label="Historial" title="Historial" type="button">◷</button></div>
   </header>
   <main>
     <section class="stage" aria-label="Presencia de Asteria">
@@ -41,12 +41,24 @@
       <div class="chat-compact">
         <div class="chat-status"><span class="status-dot"></span> Presencia cósmica interactiva · Demo</div>
         <div id="messages" class="messages"><div class="bubble asteria">Mi presencia permanece contigo. ¿Por dónde comenzamos?</div></div>
-        <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Escribe o habla conmigo…" aria-label="Mensaje para Asteria"><button type="button" id="mic" class="mic" aria-label="Dictar mensaje">🎙</button><button class="send" aria-label="Enviar">➤</button></form>
+        <form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Escribe o habla conmigo…" aria-label="Mensaje para Asteria"><button type="button" id="mic" class="mic" aria-label="Dictar mensaje">🎙</button><button type="button" id="speakToggle" class="mic" aria-label="Detener voz" title="Detener voz">🔊</button><button class="send" aria-label="Enviar">➤</button></form>
       </div>
       <details class="tasks-panel"><summary>Mis tareas <span>Guardadas en este dispositivo</span></summary><form id="taskForm"><input id="taskInput" placeholder="Añadir una tarea…" aria-label="Nueva tarea"><button class="add">Añadir</button></form><ul id="taskList"></ul></details>
     </section>
   </main>
+  <div class="asteria-modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card"><div class="modal-head"><h2 id="settingsTitle">Voz de ASTERIA</h2><button class="modal-close" data-close="settingsModal" aria-label="Cerrar">×</button></div>
+      <p class="modal-note">Voz del dispositivo · Español (Estados Unidos)</p>
+      <label class="setting-label" for="voiceSelect">Voz disponible</label><select id="voiceSelect"><option value="">Voz predeterminada del dispositivo</option></select>
+      <label class="setting-label" for="rateRange">Velocidad <output id="rateValue">0.90</output></label><input id="rateRange" type="range" min="0.65" max="1.15" step="0.05" value="0.9">
+      <label class="setting-label" for="pitchRange">Tono <output id="pitchValue">0.90</output></label><input id="pitchRange" type="range" min="0.7" max="1.2" step="0.05" value="0.9">
+      <button class="modal-primary" id="testVoice" type="button">Escuchar voz de prueba</button>
+    </div>
+  </div>
+  <div class="asteria-modal" id="historyModal" hidden role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-card"><div class="modal-head"><h2 id="historyTitle">Historial</h2><button class="modal-close" data-close="historyModal" aria-label="Cerrar">×</button></div><div id="historyItems" class="history-items"><p class="modal-note">Tus conversaciones aparecerán aquí.</p></div><button class="modal-secondary" id="clearHistory" type="button">Borrar historial de este dispositivo</button></div>
+  </div>
   <footer>ASTERIA · Inteligencia que trasciende. Sabiduría que protege.<br><span>Presencia cósmica ambiental · Movimiento elegante 2.0</span></footer>
 </div>
-<script src="app.js?v=2.0.0"></script>
+<script src="app.js?v=2.1.0"></script>
 </body></html>

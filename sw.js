@@ -1,4 +1,4 @@
-const CACHE='asteria-pwa-v2-0-0';
+const CACHE='asteria-pwa-v2-1-0';
 const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./assets/asteria-identidad.png','./assets/asteria-galaxia.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
