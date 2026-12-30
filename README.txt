@@ -5,3 +5,17 @@ Instalación: reemplaza los archivos de la raíz del repositorio y el contenido 
 Cambios: el escenario visual de ASTERIA mantiene una posición estable en la parte superior; el panel de conversación y sus mensajes disponen de desplazamiento propio para reducir los saltos de página al escribir o conversar. Se conserva el diseño, los tres modos de presencia, los controles y la conversación por voz de la versión 2.2.
 
 Nota: el comportamiento del teclado depende de Chrome/Android y del espacio disponible en pantalla. La figura usa ajuste contain para evitar recortes; en pantallas muy pequeñas puede reducirse para mantener el encuadre completo.
+
+
+ASTERIA 2.4.0 — INTERFAZ DE PRESENCIA PERMANENTE
+- ASTERIA conserva el encuadre completo en el panel visual.
+- La conversación y los controles están en un panel independiente.
+- Al abrir el teclado, el panel visual se reduce de forma proporcional y la figura usa object-fit: contain para evitar recortes.
+- El chat mantiene su propio desplazamiento.
+- Los movimientos ambientales siguen siendo lentos y sutiles.
+
+Actualización:
+1. Sustituye los archivos de la raíz por los de este paquete.
+2. Sustituye también el contenido de la carpeta assets por el contenido de assets de este paquete.
+3. Confirma los cambios en GitHub.
+4. Abre la página publicada y recarga completamente. Si ves la versión anterior, cierra la pestaña y vuelve a abrirla para que se actualice el service worker.
