@@ -1,3 +1,4 @@
+import { vaultExists, unlockVault, saveVault, lockVault } from "./secure-vault.js";
 
 // Mantiene el diseño dentro del área realmente visible cuando aparece el teclado móvil.
 (function setupStableMobileViewport(){
@@ -20,14 +21,23 @@
 const $=s=>document.querySelector(s);
 const messages=$("#messages");
 function reply(t){const b=document.createElement("div");b.className="bubble asteria";b.textContent=t;messages.append(b);messages.scrollTop=messages.scrollHeight}
-const history=[];
+let history=[];
+let tasks=[];
+let secureState={history:[],tasks:[],memories:[]};
+let vaultReady=false;
+let saveQueue=Promise.resolve();
+function persistSecureState(){
+  if(!vaultReady)return;
+  secureState.history=history.slice(-300); secureState.tasks=tasks;
+  saveQueue=saveQueue.then(()=>saveVault(secureState)).catch(err=>{console.error(err);const e=document.querySelector("#vaultError");if(e)e.textContent="No se pudo guardar la memoria cifrada. Revisa el almacenamiento del dispositivo.";});
+}
 let selectedVoice=null;
 const synth=window.speechSynthesis;
 let voiceRate=0.9, voicePitch=0.9;
 function speak(text){ if(!synth) return; synth.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang="es-US"; u.rate=voiceRate; u.pitch=voicePitch; if(selectedVoice)u.voice=selectedVoice; synth.speak(u); }
-function addHistory(role,text){ history.push({role,text,at:new Date().toLocaleString("es-PA")}); try{localStorage.setItem("asteria-history",JSON.stringify(history.slice(-100)));}catch(e){} }
+function addHistory(role,text){ history.push({role,text,at:new Date().toLocaleString("es-PA")}); persistSecureState(); }
 function reply(t){const b=document.createElement("div");b.className="bubble asteria";b.textContent=t;messages.append(b);messages.scrollTop=messages.scrollHeight;addHistory("ASTERIA",t);speak(t)}
-try{const old=JSON.parse(localStorage.getItem("asteria-history")||"[]");old.forEach(x=>history.push(x));}catch(e){}
+
 function processUserMessage(v){
   v=(v||"").trim(); if(!v) return;
   const b=document.createElement("div");b.className="bubble user";b.textContent=v;messages.append(b);addHistory("Tú",v);$("#chatInput").value="";
@@ -55,9 +65,9 @@ document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",(
   $("#galaxyToggle").textContent=mode==="half"?"✧ Galaxia en mis manos":"✧ Muéstrame la galaxia";
   $("#stageStatus")?.remove();
 }));
-let tasks=JSON.parse(localStorage.getItem("asteria-tasks")||"[]");
+
 function render(){const ul=$("#taskList");ul.innerHTML="";tasks.forEach((t,i)=>{const li=document.createElement("li");if(t.done)li.classList.add("done");const c=document.createElement("input");c.type="checkbox";c.checked=t.done;c.style.flex="0 0 auto";c.addEventListener("change",()=>{tasks[i].done=c.checked;save()});const s=document.createElement("span");s.textContent=t.text;const d=document.createElement("button");d.textContent="×";d.setAttribute("aria-label","Eliminar tarea");d.addEventListener("click",()=>{tasks.splice(i,1);save()});li.append(c,s,d);ul.append(li)});}
-function save(){localStorage.setItem("asteria-tasks",JSON.stringify(tasks));render()}
+function save(){persistSecureState();render()}
 $("#taskForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#taskInput").value.trim();if(!v)return;tasks.push({text:v,done:false});$("#taskInput").value="";save()});render();
 // Conversación por voz: activación manual, escucha de la palabra ASTERIA y una segunda escucha para el mensaje.
 const micButton=$("#mic");
@@ -119,7 +129,71 @@ $("#pitchRange").addEventListener("input",e=>{voicePitch=Number(e.target.value);
 $("#testVoice").addEventListener("click",()=>speak("Te escucho. Tu universo está a tu disposición."));
 $("#speakToggle").addEventListener("click",()=>{if(synth){synth.cancel();}});
 function renderHistory(){const box=$("#historyItems");box.innerHTML="";if(!history.length){box.innerHTML='<p class="modal-note">Todavía no hay mensajes guardados en esta sesión.</p>';return;}history.slice(-60).reverse().forEach(x=>{const item=document.createElement("div");item.className="history-item";const who=document.createElement("strong");who.textContent=x.role;const body=document.createElement("p");body.textContent=x.text;const time=document.createElement("small");time.textContent=x.at;item.append(who,body,time);box.append(item)});}
-$("#clearHistory").addEventListener("click",()=>{history.length=0;localStorage.removeItem("asteria-history");renderHistory()});
+$("#clearHistory").addEventListener("click",()=>{history.length=0;persistSecureState();renderHistory()});
 
 // Accesibilidad: cerrar ventanas con Escape y devolver el foco al control que las abrió.
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".asteria-modal:not([hidden])").forEach(closeModal);}});
+
+
+// Bóveda cifrada: el historial y las tareas solo se cargan después de desbloquear.
+const vaultModal=document.querySelector('#vaultModal');
+const vaultPass=document.querySelector('#vaultPass');
+const vaultConfirm=document.querySelector('#vaultConfirm');
+const vaultConfirmWrap=document.querySelector('#vaultConfirmWrap');
+const vaultUnlockButton=document.querySelector('#vaultUnlock');
+const vaultMessage=document.querySelector('#vaultMessage');
+const vaultError=document.querySelector('#vaultError');
+let creatingVault=false;
+async function prepareVaultScreen(){
+  document.body.classList.add('vault-locked');
+  try{
+    creatingVault=!(await vaultExists());
+    vaultConfirmWrap.hidden=!creatingVault;
+    vaultUnlockButton.textContent=creatingVault?'Crear memoria cifrada':'Desbloquear ASTERIA';
+    vaultMessage.textContent=creatingVault
+      ?'Crea una frase de acceso de al menos 14 caracteres. Esta frase protegerá tu memoria en este dispositivo. Guárdala: si la pierdes, no podremos recuperar los datos.'
+      :'Introduce tu frase de acceso para desbloquear la memoria cifrada de ASTERIA.';
+  }catch(err){vaultError.textContent=err.message||'No se pudo preparar la memoria segura.';vaultUnlockButton.disabled=true;}
+}
+vaultUnlockButton.addEventListener('click',async()=>{
+  vaultError.textContent='';
+  const pass=vaultPass.value;
+  if(pass.length<14){vaultError.textContent='Utiliza al menos 14 caracteres.';return;}
+  if(creatingVault&&pass!==vaultConfirm.value){vaultError.textContent='Las frases no coinciden.';return;}
+  vaultUnlockButton.disabled=true;vaultUnlockButton.textContent='Protegiendo memoria…';
+  try{
+    const state=await unlockVault(pass);
+    secureState=state;history=state.history;tasks=state.tasks;
+    // Migración conservadora: nunca borrar datos heredados si alguna clave no se pudo validar.
+    if(creatingVault){
+      const readLegacyArray=(key)=>{
+        const raw=localStorage.getItem(key);
+        if(raw===null)return {present:false,valid:true,value:[]};
+        try{const value=JSON.parse(raw);return {present:true,valid:Array.isArray(value),value:Array.isArray(value)?value:[]};}
+        catch(error){return {present:true,valid:false,value:[]};}
+      };
+      const oldHistory=readLegacyArray('asteria-history');
+      const oldTasks=readLegacyArray('asteria-tasks');
+      if(oldHistory.valid)history=oldHistory.value;
+      if(oldTasks.valid)tasks=oldTasks.value;
+      secureState.history=history;secureState.tasks=tasks;
+      await saveVault(secureState);
+      // Eliminar el origen únicamente si ambas claves estaban ausentes o eran arrays válidos.
+      if(oldHistory.valid&&oldTasks.valid){
+        localStorage.removeItem('asteria-history');
+        localStorage.removeItem('asteria-tasks');
+      }else{
+        vaultError.textContent='La memoria cifrada se creó, pero se conservaron datos antiguos porque uno de los registros no pudo validarse. No los borres; solicita una revisión antes de continuar.';
+        console.warn('Migración parcial: se conservaron claves heredadas no válidas.');
+      }
+    }
+    vaultReady=true;render();renderHistory();
+    document.body.classList.remove('vault-locked');vaultModal.hidden=true;vaultModal.setAttribute('hidden','');
+    vaultPass.value='';vaultConfirm.value='';
+  }catch(err){vaultError.textContent=err.message||'No se pudo desbloquear la memoria.';}
+  finally{vaultUnlockButton.disabled=false;vaultUnlockButton.textContent=creatingVault?'Crear memoria cifrada':'Desbloquear ASTERIA';}
+});
+window.addEventListener('pagehide',()=>{lockVault();vaultReady=false;});
+// Si el navegador restaura la página desde BFCache, reiniciar para exigir desbloqueo.
+window.addEventListener('pageshow',event=>{if(event.persisted)window.location.reload();});
+prepareVaultScreen();

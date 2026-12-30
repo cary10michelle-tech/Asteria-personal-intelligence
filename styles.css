@@ -656,3 +656,6 @@ body.keyboard-open .tasks-panel { display:none; }
 .stage-stars,.nebula-drift,.particle-field,.orbit,.aura,.face-light {
   pointer-events:none;
 }
+
+/* ASTERIA 2.6.0 · bloqueo de memoria cifrada */
+#vaultModal{z-index:2000}#vaultModal .modal-card{width:min(100%,460px)}#vaultPass,#vaultConfirm{width:100%;margin-top:4px}#vaultError{color:#ffb8c2;min-height:1.2em}body.vault-locked .app-shell>*:not(#vaultModal){visibility:hidden}body.vault-locked #vaultModal{visibility:visible}

@@ -46,6 +46,15 @@
       <details class="tasks-panel"><summary>Mis tareas <span>Guardadas en este dispositivo</span></summary><form id="taskForm"><input id="taskInput" placeholder="Añadir una tarea…" aria-label="Nueva tarea"><button class="add">Añadir</button></form><ul id="taskList"></ul></details>
     </section>
   </main>
+  <div class="asteria-modal" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultTitle">
+    <div class="modal-card"><div class="modal-head"><h2 id="vaultTitle">Memoria protegida</h2></div>
+      <p class="modal-note" id="vaultMessage">Crea una frase de acceso de al menos 14 caracteres para cifrar la memoria de ASTERIA en este dispositivo.</p>
+      <label class="setting-label" for="vaultPass">Frase de acceso</label><input id="vaultPass" type="password" autocomplete="current-password" minlength="14" placeholder="Mínimo 14 caracteres">
+      <div id="vaultConfirmWrap"><label class="setting-label" for="vaultConfirm">Confirmar frase de acceso</label><input id="vaultConfirm" type="password" autocomplete="new-password" minlength="14" placeholder="Repite la frase de acceso"></div>
+      <p class="modal-note" id="vaultError" role="alert"></p><button class="modal-primary" id="vaultUnlock" type="button">Crear memoria cifrada</button>
+      <p class="modal-note">La frase no se guarda. Si la pierdes, no podremos recuperar la memoria cifrada.</p>
+    </div>
+  </div>
   <div class="asteria-modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-card"><div class="modal-head"><h2 id="settingsTitle">Voz de ASTERIA</h2><button class="modal-close" data-close="settingsModal" aria-label="Cerrar">×</button></div>
       <p class="modal-note">Voz del dispositivo · Español (Estados Unidos)</p>
@@ -60,5 +69,5 @@
   </div>
   <footer>ASTERIA · Inteligencia que trasciende. Sabiduría que protege.<br><span>Presencia cósmica ambiental · Movimiento elegante 2.0</span></footer>
 </div>
-<script src="app.js?v=2.5.2"></script>
+<script type="module" src="app.js?v=2.6.0"></script>
 </body></html>
