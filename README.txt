@@ -1,9 +1,7 @@
-ASTERIA 2.0 — MOVIMIENTO ELEGANTE
+ASTERIA 2.2 — Conversación por voz
 
-Paquete completo para reemplazar los archivos de la raíz del repositorio y conservar la carpeta assets incluida.
+Instalación: reemplaza los archivos de la raíz del repositorio y el contenido de assets con los de este paquete. Luego confirma los cambios en GitHub Pages.
 
-Incluye movimiento ambiental sutil: deriva visual casi imperceptible de la presencia, respiración luminosa, nebulosas y partículas lentas, órbitas suaves y movimiento pausado de la galaxia cuando se activa el modo holográfico.
+Uso: pulsa el micrófono y di «Asteria». ASTERIA responderá «Te escucho» e intentará abrir una segunda escucha para recibir tu mensaje. También puedes pulsar el micrófono y decir directamente el mensaje. El botón cambia a ⏹ mientras escucha.
 
-Nota técnica: las imágenes actuales son ilustraciones estáticas. Esta versión aporta movimiento ambiental elegante, pero no articula de forma independiente cabeza, ojos, cabello, brazos o manos. Para esos gestos reales hará falta una versión con personaje 2D/3D riggeado.
-
-Instalación: subir y reemplazar los archivos de la raíz del repositorio y la carpeta assets completa. No mezclar con versiones anteriores.
+Requisitos y límites: usa SpeechRecognition/webkitSpeechRecognition del navegador, que puede requerir conexión y permisos de micrófono. En Android/Chrome el soporte depende del navegador y del servicio de reconocimiento instalado. No es escucha permanente en segundo plano ni un asistente de IA conectado: las respuestas siguen siendo las reglas locales de demostración. La síntesis de voz usa SpeechSynthesis del dispositivo.

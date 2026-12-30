@@ -9,7 +9,16 @@ function speak(text){ if(!synth) return; synth.cancel(); const u=new SpeechSynth
 function addHistory(role,text){ history.push({role,text,at:new Date().toLocaleString("es-PA")}); try{localStorage.setItem("asteria-history",JSON.stringify(history.slice(-100)));}catch(e){} }
 function reply(t){const b=document.createElement("div");b.className="bubble asteria";b.textContent=t;messages.append(b);messages.scrollTop=messages.scrollHeight;addHistory("ASTERIA",t);speak(t)}
 try{const old=JSON.parse(localStorage.getItem("asteria-history")||"[]");old.forEach(x=>history.push(x));}catch(e){}
-$("#chatForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#chatInput").value.trim();if(!v)return;const b=document.createElement("div");b.className="bubble user";b.textContent=v;messages.append(b);addHistory("Tú",v);$("#chatInput").value="";const lower=v.toLocaleLowerCase("es");if(/gracias|muchas gracias/.test(lower)){reply("Tu universo está a tu disposición.");}else{reply("Te escucho. La interfaz de voz está preparada; la conexión con el motor de inteligencia se incorporará en una siguiente etapa.");}});
+function processUserMessage(v){
+  v=(v||"").trim(); if(!v) return;
+  const b=document.createElement("div");b.className="bubble user";b.textContent=v;messages.append(b);addHistory("Tú",v);$("#chatInput").value="";
+  const lower=v.toLocaleLowerCase("es").replace(/[.!?,;:¿¡]/g,"").trim();
+  if(/^(asteria|ast[eé]ria)$/.test(lower)){reply("Te escucho.");return;}
+  if(/gracias|muchas gracias/.test(lower)){reply("Tu universo está a tu disposición.");return;}
+  if(/^(hola|buenos días|buenas tardes|buenas noches)$/.test(lower)){reply("Hola. Tu universo está a tu disposición. ¿Qué necesitas hoy?");return;}
+  reply("Te escucho. Puedo recibir tu mensaje por voz o texto. Mi conexión con el motor de inteligencia avanzada se incorporará en una siguiente etapa.");
+}
+$("#chatForm").addEventListener("submit",e=>{e.preventDefault();processUserMessage($("#chatInput").value);});
 const modes={complete:"PRESENCIA SOBERANA · COMPLETA",half:"PRESENCIA HOLOGRÁFICA · MEDIA",face:"PRESENCIA ASTRAL · ROSTRO"};
 document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));btn.classList.add("active");$("#presenceLabel").textContent=modes[btn.dataset.mode];const win=$("#avatarWindow");win.classList.remove("mode-complete","mode-half","mode-face");win.classList.add("mode-"+btn.dataset.mode);
   if(btn.dataset.mode==="half"){win.classList.add("galaxy-mode");$("#galaxyToggle").setAttribute("aria-pressed","true");$("#galaxyToggle").textContent="✧ Galaxia en mis manos";}
@@ -19,7 +28,35 @@ let tasks=JSON.parse(localStorage.getItem("asteria-tasks")||"[]");
 function render(){const ul=$("#taskList");ul.innerHTML="";tasks.forEach((t,i)=>{const li=document.createElement("li");if(t.done)li.classList.add("done");const c=document.createElement("input");c.type="checkbox";c.checked=t.done;c.style.flex="0 0 auto";c.addEventListener("change",()=>{tasks[i].done=c.checked;save()});const s=document.createElement("span");s.textContent=t.text;const d=document.createElement("button");d.textContent="×";d.setAttribute("aria-label","Eliminar tarea");d.addEventListener("click",()=>{tasks.splice(i,1);save()});li.append(c,s,d);ul.append(li)});}
 function save(){localStorage.setItem("asteria-tasks",JSON.stringify(tasks));render()}
 $("#taskForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#taskInput").value.trim();if(!v)return;tasks.push({text:v,done:false});$("#taskInput").value="";save()});render();
-$("#mic").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){reply("El dictado por voz no está disponible en este navegador. Puedes escribir tu mensaje.");return;}const r=new SR();r.lang="es-US";r.interimResults=false;r.onresult=e=>{$("#chatInput").value=e.results[0][0].transcript};r.onerror=()=>reply("No pude acceder al micrófono. Revisa los permisos del navegador.");r.start()});
+// Conversación por voz: activación manual, escucha de la palabra ASTERIA y una segunda escucha para el mensaje.
+const micButton=$("#mic");
+const chatStatus=document.querySelector(".chat-status");
+let recognition=null, listening=false, awaitingCommand=false;
+function setListening(active,label){listening=active;micButton.classList.toggle("listening",active);micButton.setAttribute("aria-pressed",String(active));micButton.textContent=active?"⏹":"🎙";micButton.setAttribute("aria-label",active?"Detener escucha":"Hablar con Asteria");if(chatStatus)chatStatus.innerHTML='<span class="status-dot"></span> '+label;}
+function startListening(forCommand=false){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){reply("Este navegador no ofrece reconocimiento de voz. Puedes escribir tu mensaje.");return;}
+ if(recognition){try{recognition.stop()}catch(e){}}
+ const r=new SR();recognition=r; r.lang="es-US";r.interimResults=false;r.maxAlternatives=1;r.continuous=false;awaitingCommand=forCommand;
+ r.onstart=()=>setListening(true,forCommand?"Te escucho… di tu mensaje":"Escuchando… di «Asteria» o tu mensaje");
+ r.onresult=e=>{
+   const transcript=(e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript:"").trim();
+   if(!transcript)return;
+   const clean=transcript.toLocaleLowerCase("es").replace(/[.!?,;:¿¡]/g,"").trim();
+   if(!forCommand && /^(asteria|ast[eé]ria)$/.test(clean)){
+     reply("Te escucho.");
+     // Browser may require another tap on some Android builds; attempt a second listening session.
+     window.setTimeout(()=>startListening(true),650);
+   } else {
+     processUserMessage(transcript);
+   }
+ };
+ r.onerror=e=>{setListening(false,"Presencia cósmica · Lista para escucharte");if(e.error==="not-allowed"||e.error==="service-not-allowed")reply("No tengo permiso para usar el micrófono. Activa el permiso de micrófono para ASTERIA en Chrome.");else if(e.error!=="no-speech"&&e.error!=="aborted")reply("No pude completar la escucha. Puedes intentarlo de nuevo o escribir tu mensaje.");};
+ r.onend=()=>{if(recognition===r){setListening(false,"Presencia cósmica · Lista para escucharte");recognition=null;}};
+ try{r.start()}catch(e){setListening(false,"Presencia cósmica · Lista para escucharte");reply("No pude iniciar el micrófono. Vuelve a pulsar el botón para intentarlo.");}
+}
+micButton.setAttribute("aria-pressed","false");
+micButton.addEventListener("click",()=>{if(listening&&recognition){try{recognition.stop()}catch(e){};setListening(false,"Escucha detenida");return;}startListening(false);});
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 
 const galaxyToggle=$("#galaxyToggle");
