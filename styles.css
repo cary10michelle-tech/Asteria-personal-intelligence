@@ -96,3 +96,21 @@ footer span{opacity:.7}
 @media (prefers-reduced-motion: reduce) {
   .avatar-window img { animation: none !important; }
 }
+
+
+/* ASTERIA 1.7 — encuadres corregidos con los paneles visuales ya elegidos */
+.stage { height: min(78vh, 820px); min-height: 560px; }
+.avatar-window img { animation: portraitPresence 10s ease-in-out infinite, cosmicBreath 7s ease-in-out infinite !important; }
+/* Completa: mostrar el panel de cuerpo entero sin recortarlo ni ampliarlo. */
+#avatar { display:block; object-fit:contain !important; object-position:center center !important; transform:none !important; width:100%; height:100%; }
+/* Media: imagen elegida con galaxia, sin zoom artificial. */
+#galaxyAvatar { object-fit:contain !important; object-position:center center !important; transform:none !important; }
+/* Rostro: usar el recorte de rostro de la composición seleccionada. */
+#faceAvatar { display:none; object-fit:cover !important; object-position:center 28% !important; transform:scale(1.04) !important; }
+.avatar-window.mode-face #avatar, .avatar-window.mode-face #galaxyAvatar { display:none !important; }
+.avatar-window.mode-face #faceAvatar { display:block !important; }
+.avatar-window.mode-complete #avatar { display:block !important; }
+.avatar-window.mode-half #avatar { display:none !important; }
+.avatar-window.mode-half #galaxyAvatar { display:block !important; }
+.avatar-window.mode-half #faceAvatar { display:none !important; }
+@media (max-width:420px) { .stage { height: min(76vh, 760px); min-height: 520px; } }
