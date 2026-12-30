@@ -31,3 +31,13 @@ ASTERIA 2.5.0 — INTERFAZ REESTRUCTURADA
 Instalación: reemplazar todos los archivos de raíz y el contenido completo de assets. Confirmar cambios en GitHub Pages. Cerrar la pestaña anterior y volver a abrir la URL publicada para actualizar la caché.
 
 ASTERIA 2.5.1 — Corrección del encuadre Completa: se fuerza object-fit:contain con selector de mayor especificidad para que la imagen vertical no se recorte. Reemplazar raíz y assets completos.
+
+
+ASTERIA 2.5.2 — AISLAMIENTO VISUAL DE MODOS
+- Se elimina el arte de identidad/logotipo como fondo de la presencia.
+- Completa, Media y Rostro muestran únicamente su imagen asignada.
+- Se fuerza object-fit: contain en los tres modos para evitar recortes.
+- El fondo del escenario es cósmico abstracto y no duplica imágenes.
+- Se conservan los archivos originales de assets sin alterarlos.
+
+Instalación: reemplazar todos los archivos de raíz y todo el contenido de assets por los incluidos. Confirmar el commit en GitHub. Luego cerrar la pestaña de ASTERIA, abrir de nuevo la URL y recargar. Verificar Completa, Media y Rostro.

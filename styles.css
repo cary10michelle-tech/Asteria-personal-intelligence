@@ -608,3 +608,51 @@ body.keyboard-open .tasks-panel { display:none; }
 }
 .avatar-window.mode-complete #galaxyAvatar,
 .avatar-window.mode-complete #faceAvatar { display:none !important; }
+
+
+/* ASTERIA 2.5.2 — aislamiento de los tres modos */
+.stage,
+.stage:has(.avatar-window.mode-complete),
+.stage:has(.avatar-window.mode-half),
+.stage:has(.avatar-window.mode-face) {
+  background-color:#070d29 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 42%,rgba(44,75,174,.34),transparent 58%),
+    radial-gradient(ellipse at 15% 80%,rgba(74,38,150,.22),transparent 45%),
+    radial-gradient(ellipse at 88% 18%,rgba(28,102,190,.18),transparent 42%) !important;
+  background-size:cover !important;
+  background-position:center !important;
+}
+.stage::after {
+  background:radial-gradient(ellipse at center,transparent 42%,rgba(4,8,28,.18) 100%) !important;
+}
+.avatar-window {
+  background:transparent !important;
+  isolation:isolate;
+}
+.avatar-window img {
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  transform:none !important;
+  translate:none !important;
+}
+.avatar-window img[hidden] { display:none !important; }
+.avatar-window.mode-complete #avatar { display:block !important; }
+.avatar-window.mode-complete #galaxyAvatar,
+.avatar-window.mode-complete #faceAvatar { display:none !important; }
+.avatar-window.mode-half #avatar,
+.avatar-window.mode-half #faceAvatar { display:none !important; }
+.avatar-window.mode-half #galaxyAvatar { display:block !important; }
+.avatar-window.mode-face #avatar,
+.avatar-window.mode-face #galaxyAvatar { display:none !important; }
+.avatar-window.mode-face #faceAvatar { display:block !important; }
+/* Los efectos decorativos no deben simular una segunda imagen detrás de ASTERIA. */
+.stage-stars,.nebula-drift,.particle-field,.orbit,.aura,.face-light {
+  pointer-events:none;
+}
