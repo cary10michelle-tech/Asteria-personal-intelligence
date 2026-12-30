@@ -271,3 +271,69 @@ body { min-height:100svh; }
   .stage { height:min(72svh,760px); }
   .control-dock { max-height:32svh; }
 }
+
+
+/* ASTERIA 2.3.1 — viewport estable al abrir el teclado Android */
+html, body { height:100%; min-height:0; overflow:hidden; overscroll-behavior:none; }
+body { min-height:0; }
+.app-shell {
+  height:var(--asteria-vh, 100dvh);
+  min-height:0;
+  max-height:var(--asteria-vh, 100dvh);
+  overflow:hidden;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.topbar { flex:0 0 58px; }
+.app-shell main {
+  flex:1 1 auto;
+  height:calc(var(--asteria-vh, 100dvh) - 58px);
+  min-height:0;
+  overflow:hidden;
+}
+.stage {
+  position:relative;
+  top:auto;
+  flex:1 1 0;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:hidden;
+}
+.avatar-window { position:absolute; inset:0; }
+.avatar-window img {
+  width:100%; height:100%;
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+.control-dock {
+  flex:0 1 auto;
+  width:calc(100% - 16px);
+  max-height:46%;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  margin:8px 8px 0;
+  padding-bottom:max(10px, env(safe-area-inset-bottom));
+}
+.messages { max-height:clamp(48px, 11dvh, 108px); }
+#chatForm { position:relative; bottom:auto; }
+#chatInput { scroll-margin-bottom:8px; }
+body.keyboard-open .stage { min-height:0; }
+body.keyboard-open .control-dock { max-height:56%; }
+body.keyboard-open .welcome-card { padding:7px 10px; }
+body.keyboard-open .welcome-title { font-size:1.25rem; }
+body.keyboard-open .welcome-card p { font-size:.78rem; }
+@media (max-height:520px) {
+  .topbar { flex-basis:46px; }
+  .app-shell main { height:calc(var(--asteria-vh, 100dvh) - 46px); }
+  .control-dock { max-height:52%; padding:7px 9px; }
+  .dock-heading { margin-bottom:4px; }
+  .chat-status { margin-bottom:3px; }
+  .messages { max-height:56px; }
+  .welcome-card { padding:5px 8px; }
+  .welcome-kicker { font-size:.48rem; }
+  .welcome-title { font-size:1.1rem; }
+  .welcome-card p { font-size:.7rem; }
+}

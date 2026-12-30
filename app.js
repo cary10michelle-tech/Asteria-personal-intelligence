@@ -1,3 +1,22 @@
+
+// Mantiene el diseño dentro del área realmente visible cuando aparece el teclado móvil.
+(function setupStableMobileViewport(){
+  const root=document.documentElement;
+  const update=()=>{
+    const vv=window.visualViewport;
+    const h=vv&&vv.height?vv.height:window.innerHeight;
+    root.style.setProperty('--asteria-vh',Math.round(h)+'px');
+    const focused=document.activeElement;
+    const keyboardLikely=!!(focused&&(/^(INPUT|TEXTAREA)$/.test(focused.tagName))&&h<window.innerHeight*.82);
+    document.body.classList.toggle('keyboard-open',keyboardLikely);
+  };
+  update();
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',update);window.visualViewport.addEventListener('scroll',update);}
+  window.addEventListener('resize',update);
+  document.addEventListener('focusin',()=>setTimeout(update,80));
+  document.addEventListener('focusout',()=>setTimeout(update,180));
+})();
+
 const $=s=>document.querySelector(s);
 const messages=$("#messages");
 function reply(t){const b=document.createElement("div");b.className="bubble asteria";b.textContent=t;messages.append(b);messages.scrollTop=messages.scrollHeight}
