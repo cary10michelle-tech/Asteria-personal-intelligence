@@ -35,9 +35,12 @@ galaxyToggle.addEventListener("click",()=>{
 
 // Ajustes de voz e historial: controles locales funcionales.
 const settingsModal=$("#settingsModal"), historyModal=$("#historyModal");
-function openModal(el){el.hidden=false;} function closeModal(el){el.hidden=true;}
-$("#settingsButton").addEventListener("click",()=>{refreshVoices();openModal(settingsModal)});
-$("#historyButton").addEventListener("click",()=>{renderHistory();openModal(historyModal)});
+function openModal(el){ if(!el) return; el.hidden=false; el.removeAttribute("hidden"); document.body.classList.add("modal-open"); }
+function closeModal(el){ if(!el) return; el.hidden=true; el.setAttribute("hidden",""); if(!document.querySelector(".asteria-modal:not([hidden])")) document.body.classList.remove("modal-open"); }
+const settingsButton=$("#settingsButton"), historyButton=$("#historyButton");
+if(settingsButton) settingsButton.addEventListener("click",(event)=>{event.preventDefault();refreshVoices();openModal(settingsModal)});
+if(historyButton) historyButton.addEventListener("click",(event)=>{event.preventDefault();renderHistory();openModal(historyModal)});
+
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal($("#"+b.dataset.close))));
 document.querySelectorAll(".asteria-modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m)}));
 function refreshVoices(){if(!synth)return;const sel=$("#voiceSelect"),previous=sel.value;const voices=synth.getVoices().filter(v=>/^es(-|_)/i.test(v.lang));sel.innerHTML='<option value="">Voz predeterminada del dispositivo</option>';voices.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=v.name+" · "+v.lang;sel.append(o)});if(previous&&[...sel.options].some(o=>o.value===previous))sel.value=previous;}
@@ -49,3 +52,6 @@ $("#testVoice").addEventListener("click",()=>speak("Te escucho. Tu universo est�
 $("#speakToggle").addEventListener("click",()=>{if(synth){synth.cancel();}});
 function renderHistory(){const box=$("#historyItems");box.innerHTML="";if(!history.length){box.innerHTML='<p class="modal-note">Todavía no hay mensajes guardados en esta sesión.</p>';return;}history.slice(-60).reverse().forEach(x=>{const item=document.createElement("div");item.className="history-item";const who=document.createElement("strong");who.textContent=x.role;const body=document.createElement("p");body.textContent=x.text;const time=document.createElement("small");time.textContent=x.at;item.append(who,body,time);box.append(item)});}
 $("#clearHistory").addEventListener("click",()=>{history.length=0;localStorage.removeItem("asteria-history");renderHistory()});
+
+// Accesibilidad: cerrar ventanas con Escape y devolver el foco al control que las abrió.
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".asteria-modal:not([hidden])").forEach(closeModal);}});
